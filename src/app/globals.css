@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f7fafc;
+  --foreground: #0b2b4a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  overflow-x: hidden;
+}
+
+@layer base {
+  * {
+    @apply border-slate-200;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight text-primary-900;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section-padding {
+    @apply py-16 md:py-20;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-turquoise-600 px-6 py-3 text-sm font-bold text-white transition-all duration-200 hover:bg-turquoise-700 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-turquoise-400 focus:ring-offset-2;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-primary-800 bg-transparent px-6 py-3 text-sm font-bold text-primary-800 transition-all duration-200 hover:bg-primary-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2;
+  }
+  .btn-white {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-primary-900 transition-all duration-200 hover:bg-slate-50 hover:shadow-lg hover:-translate-y-0.5;
+  }
+  .card {
+    @apply rounded-2xl bg-white shadow-card border border-slate-100;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-primary-900 placeholder:text-slate-400 focus:border-turquoise-500 focus:outline-none focus:ring-2 focus:ring-turquoise-100 transition;
+  }
+  .label {
+    @apply mb-2 block text-sm font-semibold text-primary-800;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-bold;
+  }
+}
+
+/* Subtle animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #eef5fb;
+}
+::-webkit-scrollbar-thumb {
+  background: #9fb7cc;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6b8ba6;
+}
